@@ -18,7 +18,7 @@ logger = logging.getLogger(__name__)
 class ET(Inverter):
     """Class representing inverter of ET/EH/BT/BH or GE's GEH families AKA platform 205 or 745"""
 
-    # Modbus registers from offset 0x891c (35100), count 0x7d (125)
+    # Modbus registers from offset 0x891c (35100), count 0x78 (120)
     __all_sensors: tuple[Sensor, ...] = (
         Timestamp("timestamp", 35100, "Timestamp"),
         Voltage("vpv1", 35103, "PV1 Voltage", Kind.PV),
@@ -700,13 +700,13 @@ class ET(Inverter):
         self._READ_DEVICE_VERSION_INFO: ProtocolCommand = self._read_command(
             0x88B8, 0x0021
         )
-        self._READ_RUNNING_DATA: ProtocolCommand = self._read_command(0x891C, 0x007D)
+        self._READ_RUNNING_DATA: ProtocolCommand = self._read_command(0x891C, 0x0078)
         self._READ_METER_DATA: ProtocolCommand = self._read_command(0x8CA0, 0x2D)
         self._READ_METER_DATA_EXTENDED: ProtocolCommand = self._read_command(
             0x8CA0, 0x3A
         )
         self._READ_METER_DATA_EXTENDED2: ProtocolCommand = self._read_command(
-            0x8CA0, 0x7D
+            0x8CA0, 0x78
         )
         self._READ_BATTERY_INFO: ProtocolCommand = self._read_command(0x9088, 0x0018)
         self._READ_BATTERY2_INFO: ProtocolCommand = self._read_command(0x9858, 0x0016)
