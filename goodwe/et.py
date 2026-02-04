@@ -654,6 +654,12 @@ class ET(Inverter):
         ),
     )
 
+    # Settings for second battery (only for dual battery inverters)
+    __settings_battery2: tuple[Sensor, ...] = (
+        Integer("battery2_discharge_depth", 45381, "Battery 2 Discharge Depth", "%", Kind.BAT),
+        Integer("battery2_discharge_depth_offline", 45383, "Battery 2 Discharge Depth (off-line)", "%", Kind.BAT),
+    )
+
     # Settings added in ARM firmware 19
     __settings_arm_fw_19: tuple[Sensor, ...] = (
         Integer("fast_charging", 47545, "Fast Charging Enabled", "", Kind.BAT),
@@ -776,6 +782,7 @@ class ET(Inverter):
 
         if is_2_battery(self) or self.rated_power >= 25000:
             self._has_battery2 = True
+            self._settings.update({s.id_: s for s in self.__settings_battery2})
 
         if is_745_platform(self) or self.rated_power >= 15000:
             self._has_mppt = True
